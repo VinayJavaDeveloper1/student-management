@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Students</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="navbar">Student Management System</header>
+
+<div class="container">
+    <div class="top-bar">
+        <h2>Student List</h2>
+        <a href="/students/new" class="btn btn-primary">+ Add New Student</a>
+    </div>
+
+    <form th:action="@{/students}" method="get" class="search-form">
+        <input type="text" name="keyword" th:value="${keyword}"
+               placeholder="Search by name or Student ID">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a href="/students" class="btn btn-secondary">Reset</a>
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>S.No</th><th>Student ID</th><th>Name</th><th>Email</th>
+                <th>Phone</th><th>Course</th><th>Year</th><th>Actions</th>
+            </tr>
+            <tr th:if="${#lists.isEmpty(students)}">
+                <td colspan="8" class="empty">No students found</td>
+            </tr>
+            <tr th:each="s, stat : ${students}">
+                <td th:text="${stat.count}"></td>
+                <td th:text="${s.studentId}"></td>
+                <td th:text="${s.name}"></td>
+                <td th:text="${s.email}"></td>
+                <td th:text="${s.phone}"></td>
+                <td th:text="${s.course}"></td>
+                <td th:text="${s.year}"></td>
+                <td class="actions">
+                    <a th:href="@{/students/edit/{id}(id=${s.id})}"
+                       class="btn btn-sm btn-edit">Edit</a>
+                    <a th:href="@{/students/delete/{id}(id=${s.id})}"
+                       class="btn btn-sm btn-delete"
+                       onclick="return confirm('Delete this student?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>
