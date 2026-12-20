@@ -1,4 +1,10 @@
+
+
 package com.example.student_management.model;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 
 import jakarta.persistence.*;
 
@@ -11,12 +17,20 @@ public class Student {
     private Long id;
 
     @Column(unique = true)
+    @NotBlank(message = "Student ID is required")
     private String studentId;
 
+    @NotBlank(message = "Name is required")
     private String name;
+    @NotBlank(message = "Email is required")
+    @Email(message = "Enter a valid email address")
     private String email;
+    @Pattern(regexp = "^[0-9]{10}$",
+            message = "Phone number must contain 10 digits")
     private String phone;
+    @NotBlank(message = "Course is required")
     private String course;
+    @NotNull(message = "Year is required")
     private int year;
 
     public Student() {}

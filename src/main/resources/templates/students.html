@@ -7,7 +7,15 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<header class="navbar">Student Management System</header>
+<header class="navbar">
+    <span>Student Management System</span>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn btn-delete">
+            Logout
+        </button>
+    </form>
+</header>
 
 <div class="container">
     <div class="top-bar">

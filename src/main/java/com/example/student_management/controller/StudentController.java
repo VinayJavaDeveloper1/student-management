@@ -6,6 +6,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
+
 @Controller
 public class StudentController {
 
@@ -39,25 +42,44 @@ public class StudentController {
 //        service.saveStudent(student);
 //        return "redirect:/students";
 //    }
+
 @PostMapping("/students")
-public String saveStudent(@ModelAttribute("student") Student student, Model model) {
+public String saveStudent(
+        @Valid @ModelAttribute("student") Student student,
+        BindingResult result,
+        Model model) {
+
+    if (result.hasErrors()) {
+        return "add-student";
+    }
+
     if (service.studentIdExists(student.getStudentId(), null)) {
         model.addAttribute("error", "This ID already exists");
         return "add-student";
     }
+
     service.saveStudent(student);
     return "redirect:/students";
 }
 
     @PostMapping("/students/update/{id}")
-    public String updateStudent(@PathVariable("id") Long id,
-                                @ModelAttribute("student") Student student,
-                                Model model) {
+    public String updateStudent(
+            @PathVariable("id") Long id,
+            @Valid @ModelAttribute("student") Student student,
+            BindingResult result,
+            Model model) {
+
         student.setId(id);
+
+        if (result.hasErrors()) {
+            return "edit-student";
+        }
+
         if (service.studentIdExists(student.getStudentId(), id)) {
             model.addAttribute("error", "This ID already exists");
             return "edit-student";
         }
+
         service.saveStudent(student);
         return "redirect:/students";
     }
